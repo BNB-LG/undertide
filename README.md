@@ -42,6 +42,19 @@
 site="$(node pages.cjs)" && wrangler pages deploy "$site" --project-name=undertide --branch=main --commit-hash="$(git rev-parse HEAD)"
 ```
 
+## 录制完整游戏演示
+
+用已安装 Playwright 和 Chromium 的开发环境，在根目录执行以下命令。另需可用的 `ffmpeg` 与 `ffprobe`，以及支持 WebCodecs H.264 编码的浏览器。
+
+```sh
+node tests/live-demo.cjs --sample
+node tests/live-demo.cjs
+```
+
+第一条生成 7 秒短样。第二条从主菜单开始，以键盘输入依次通过四章，生成 `output/Undertide-Gameplay-1080p60.mp4`。录制包含剧情结尾。脚本会更新同名文件，请先保留想要的旧版本。
+
+脚本启动临时本地 HTTP 服务并打开独立浏览器会话，读取实际 `index.html`。它按固定时间步推进页面，通过 Playwright 触发键盘事件，按帧合成游戏画布和页面自身的界面图层。音轨来自游戏的 Web Audio，按同一时间轴输出。成片为 1920 × 1080、60 fps、48 kHz 立体声，无需屏幕或麦克风权限。视频文件保留在本地。
+
 ## 验证
 
 执行 `node tests/walkthrough.cjs` 可用固定输入走完四章，验证纸船、检查点、落水复活与敲错钟后重试。无需浏览器依赖。
