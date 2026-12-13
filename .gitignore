@@ -1,0 +1,9 @@
+.DS_Store
+node_modules/
+.playwright-cli/
+output/
+.wrangler/
+.dev.vars*
+.env
+.env.*
+tests/machines-preview.png

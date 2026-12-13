@@ -1,0 +1,30 @@
+<!doctype html>
+<link rel="icon" href="data:,"><meta charset="utf-8"><title>Undertide • Lamplighter pose sheet</title>
+<style>*{margin:0}body{background:#050709}canvas{display:block;max-width:100%}</style>
+<canvas width=1280 height=1024></canvas>
+<script src="../src/courier.js"></script>
+<script>
+'use strict';
+const c = document.querySelector('canvas').getContext('2d');
+const sky = c.createLinearGradient(0,0,1280,60);
+sky.addColorStop(0,'#758589');sky.addColorStop(.58,'#d2d9d9');sky.addColorStop(1,'#474f55');
+c.fillStyle=sky;c.fillRect(0,0,1280,1024);
+const pose=(index,scale,x,y,props)=>{
+  c.save();c.translate(x,y);c.scale(scale,scale);const before=c.getTransform().toString();
+  if(props.push){c.fillStyle='#161d20';c.fillRect(19,-59,29,59)}
+  const p={time:.3+index*.15,dir:1,wind:.65,grounded:true,...props};
+  const a=drawCourier(c,0,0,p), b=drawCourier.lantern(0,0,p);
+  if (!Number.isFinite(a.x+a.y) || a.x!==b.x || a.y!==b.y) throw Error('Lamp mismatch');
+  if (c.getTransform().toString()!==before)throw Error('Context leak');
+  c.restore();
+};
+pose(0,4,215,344,{title:true});
+pose(1,4,493,344,{pulse:1});
+pose(2,4,790,344,{push:1,speed:.4,stride:.17});
+pose(3,4,1081,344,{dir:-1});
+for(let i=0;i<12;i++) pose(i,1.9,(i%6)*212+121,Math.floor(i/6)*192+536,{stride:i/12*2*Math.PI,speed:1});
+[{}, {vy:-500,grounded:false}, {vy:920,grounded:false}, {land:.95}, {dead:.89},{speed:1,stride:.5}].forEach((p,i)=>pose(i,1.9,i*212+116,923,p));
+for (const y of [344,536,728,923]){c.fillStyle='#060b0e';c.fillRect(0,y,1280,9)}
+for(let i=0;i<8;i++)pose(i,1,i*150+85,1021,{speed:1,stride:i/8*Math.PI*2,dir:-1});
+document.title += ' • PASS';
+</script>
